@@ -1,0 +1,4 @@
+{
+  "db_type": "sqlite",
+  "db_path": "./data/example.db"
+}

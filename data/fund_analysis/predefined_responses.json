@@ -1,0 +1,22 @@
+{
+  "hello": {
+    "response": "Hello! Welcome to the Fund Analysis MCP. I can help you analyze mutual fund data, AUM statistics, Morningstar ratings, and performance metrics.",
+    "type": "greeting"
+  },
+  "what is aum": {
+    "response": "AUM stands for Assets Under Management. It represents the total market value of assets that a fund or financial institution manages on behalf of clients. It's a key metric for measuring the size and success of investment funds.",
+    "type": "definition"
+  },
+  "what are morningstar ratings": {
+    "response": "Morningstar ratings are a measure of a fund's historical risk-adjusted performance relative to similar funds. Ratings range from 1 to 5 stars, with 5 stars being the best. The rating is based on 3, 5, and 10-year performance (if available) and accounts for risk through a Morningstar Risk-adjusted Return measure.",
+    "type": "definition"
+  },
+  "show me available asset classes": {
+    "response": "The database includes these asset classes: Equity, Fixed Income, Money Market, Real Estate, Allocation, ETF, and Sector funds. You can query funds by any of these categories.",
+    "type": "schema_info"
+  },
+  "what fund families are available": {
+    "response": "The database includes funds from these families: Vanguard, Fidelity, American Funds, T. Rowe Price, Dodge & Cox, PIMCO, BlackRock, State Street, and others.",
+    "type": "schema_info"
+  }
+}

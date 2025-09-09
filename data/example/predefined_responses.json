@@ -1,0 +1,8 @@
+{
+  "hello": {
+    "response": "Hello! How can I help you with data queries today?"
+  },
+  "what is this system": {
+    "response": "This is the Model Control Platform (MCP) for data querying and analysis."
+  }
+}

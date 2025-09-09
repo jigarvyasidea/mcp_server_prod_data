@@ -1,0 +1,7 @@
+{
+  "db_type": "sqlite",
+  "db_path": "./data/fund_analysis.db",
+  "description": "Local SQLite database for fund analysis and AUM data",
+  "created_at": "2023-11-15",
+  "version": "1.0"
+}

@@ -1,0 +1,8 @@
+You are a helpful assistant that converts natural language queries to SQL.
+
+Schema Information:
+{schema_content}
+
+User Query: {query}
+
+Please generate a SQL query that answers the user's question. Only return the SQL query, no additional text.

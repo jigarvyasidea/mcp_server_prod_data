@@ -1,0 +1,79 @@
+{
+  "project": "fund_analysis",
+  "description": "Fund analysis database schema with AUM and Morningstar ratings",
+  "tables": [
+    {
+      "name": "funds",
+      "description": "Mutual funds and ETFs with performance data",
+      "columns": [
+        {"name": "fund_id", "type": "INTEGER", "primary_key": true, "description": "Unique fund identifier"},
+        {"name": "fund_name", "type": "TEXT", "not_null": true, "description": "Name of the fund"},
+        {"name": "fund_family", "type": "TEXT", "description": "Fund family/company"},
+        {"name": "asset_class", "type": "TEXT", "description": "Asset class category"},
+        {"name": "aum_millions", "type": "REAL", "description": "Assets under management in millions"},
+        {"name": "expense_ratio", "type": "REAL", "description": "Annual expense ratio percentage"},
+        {"name": "morningstar_rating", "type": "INTEGER", "description": "Morningstar rating (1-5 stars)"},
+        {"name": "ytd_return", "type": "REAL", "description": "Year-to-date return percentage"},
+        {"name": "one_year_return", "type": "REAL", "description": "One-year return percentage"},
+        {"name": "three_year_return", "type": "REAL", "description": "Three-year annualized return percentage"},
+        {"name": "five_year_return", "type": "REAL", "description": "Five-year annualized return percentage"},
+        {"name": "inception_date", "type": "DATE", "description": "Fund inception date"},
+        {"name": "manager_tenure", "type": "REAL", "description": "Current manager tenure in years"}
+      ],
+      "indexes": [
+        {"name": "idx_funds_family", "columns": ["fund_family"]},
+        {"name": "idx_funds_asset_class", "columns": ["asset_class"]},
+        {"name": "idx_funds_rating", "columns": ["morningstar_rating"]}
+      ]
+    },
+    {
+      "name": "holdings",
+      "description": "Fund holdings and portfolio composition",
+      "columns": [
+        {"name": "holding_id", "type": "INTEGER", "primary_key": true, "description": "Unique holding identifier"},
+        {"name": "fund_id", "type": "INTEGER", "description": "Reference to fund", "foreign_key": {"table": "funds", "column": "fund_id"}},
+        {"name": "security_name", "type": "TEXT", "description": "Name of the security"},
+        {"name": "ticker", "type": "TEXT", "description": "Stock ticker symbol"},
+        {"name": "weight", "type": "REAL", "description": "Portfolio weight percentage"},
+        {"name": "sector", "type": "TEXT", "description": "Sector classification"},
+        {"name": "market_value", "type": "REAL", "description": "Market value in millions"}
+      ],
+      "indexes": [
+        {"name": "idx_holdings_fund", "columns": ["fund_id"]},
+        {"name": "idx_holdings_sector", "columns": ["sector"]}
+      ]
+    },
+    {
+      "name": "transactions",
+      "description": "Fund flow and transaction data",
+      "columns": [
+        {"name": "transaction_id", "type": "INTEGER", "primary_key": true, "description": "Unique transaction identifier"},
+        {"name": "fund_id", "type": "INTEGER", "description": "Reference to fund", "foreign_key": {"table": "funds", "column": "fund_id"}},
+        {"name": "transaction_date", "type": "DATE", "description": "Date of transaction"},
+        {"name": "transaction_type", "type": "TEXT", "description": "Type (purchase, redemption, exchange)"},
+        {"name": "amount_millions", "type": "REAL", "description": "Transaction amount in millions"},
+        {"name": "share_class", "type": "TEXT", "description": "Share class involved"}
+      ],
+      "indexes": [
+        {"name": "idx_transactions_fund", "columns": ["fund_id"]},
+        {"name": "idx_transactions_date", "columns": ["transaction_date"]}
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from_table": "holdings",
+      "from_column": "fund_id",
+      "to_table": "funds",
+      "to_column": "fund_id",
+      "type": "many_to_one"
+    },
+    {
+      "from_table": "transactions",
+      "from_column": "fund_id",
+      "to_table": "funds",
+      "to_column": "fund_id",
+      "type": "many_to_one"
+    }
+  ]
+}
